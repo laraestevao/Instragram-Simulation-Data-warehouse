@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Simulador de Data Warehouse - Instagram</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Simulador de Data Warehouse – Instagram</h1>
+      <p class="subtitle">
+        Arraste cada <strong>dado do Instagram</strong> para a <strong>caixa (tabela)</strong> correta do data warehouse.
+      </p>
+    </header>
+
+    <main class="main">
+      <section class="left-panel">
+        <h2>Cartas de Dados</h2>
+        <p class="hint">
+          Clique em <strong>Nova rodada</strong> para gerar um novo conjunto de dados.
+        </p>
+        <div id="cards" class="cards"></div>
+
+        <div class="controls">
+          <button id="new-round">Nova rodada</button>
+          <button id="show-answers">Mostrar respostas</button>
+        </div>
+
+        <div class="status">
+          <div><strong>Acertos:</strong> <span id="score">0</span></div>
+          <div><strong>Erros:</strong> <span id="errors">0</span></div>
+          <div><strong>Restantes:</strong> <span id="remaining">0</span></div>
+        </div>
+
+        <div id="feedback" class="feedback" aria-live="polite"></div>
+      </section>
+
+      <section class="right-panel">
+        <h2>Caixas (Tabelas do DW)</h2>
+        <div class="boxes-grid">
+          <div class="box" data-box-id="usuario">
+            <h3>Dim_Usuario (Instagram)</h3>
+            <p>Informações sobre o <strong>perfil</strong> do usuário.</p>
+            <ul class="example-fields">
+              <li>id_usuario</li>
+              <li>nome_usuario</li>
+              <li>bio</li>
+              <li>pais, cidade</li>
+            </ul>
+            <div class="drop-zone"></div>
+          </div>
+
+          <div class="box" data-box-id="post">
+            <h3>Dim_Post</h3>
+            <p>Informações sobre o <strong>conteúdo postado</strong>.</p>
+            <ul class="example-fields">
+              <li>id_post</li>
+              <li>tipo_midia (foto, vídeo…)</li>
+              <li>legenda</li>
+              <li>hashtags</li>
+            </ul>
+            <div class="drop-zone"></div>
+          </div>
+
+          <div class="box" data-box-id="tempo">
+            <h3>Dim_Tempo</h3>
+            <p>Detalhes de <strong>data e hora</strong>.</p>
+            <ul class="example-fields">
+              <li>data_postagem</li>
+              <li>hora_postagem</li>
+              <li>dia_semana</li>
+              <li>mês, ano</li>
+            </ul>
+            <div class="drop-zone"></div>
+          </div>
+
+          <div class="box" data-box-id="dispositivo">
+            <h3>Dim_Dispositivo</h3>
+            <p>De onde o usuário acessou o Instagram.</p>
+            <ul class="example-fields">
+              <li>tipo_dispositivo (iOS, Android, Web)</li>
+              <li>modelo_aparelho</li>
+              <li>navegador</li>
+            </ul>
+            <div class="drop-zone"></div>
+          </div>
+
+          <div class="box" data-box-id="fato_interacao">
+            <h3>Fato_Interacao</h3>
+            <p>Métricas numéricas de interações.</p>
+            <ul class="example-fields">
+              <li>curtidas</li>
+              <li>comentarios</li>
+              <li>compartilhamentos</li>
+              <li>salvamentos</li>
+            </ul>
+            <div class="drop-zone"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Dica didática: pense em <strong>Dimensões</strong> como “quem / o quê / quando / onde” e em
+        <strong>Fatos</strong> como “quantos”.
+      </p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
